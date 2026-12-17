@@ -232,7 +232,9 @@ class TestInitialization:
     def test_initialize_weights_accepts_a_bare_module(self) -> None:
         module = nn.Sequential(nn.Conv2d(3, 8, 3), nn.BatchNorm2d(8), nn.Linear(8, 4))
         initialize_weights(module, zero_init_residual=False)
-        assert float(module[1].weight.mean()) == 1.0
+        batch_norm = module[1]
+        assert isinstance(batch_norm, nn.BatchNorm2d)
+        assert float(batch_norm.weight.mean()) == 1.0
 
 
 class TestBuilder:

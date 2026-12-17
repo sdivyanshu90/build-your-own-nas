@@ -331,18 +331,18 @@ def check_membership(  # noqa: PLR0912 - one branch per search-space dimension
                 )
 
     head = spec.head
-    for attribute, allowed, location in (
+    for head_value, head_allowed, head_location in (
         (head.pooling, space.head.poolings, "head.pooling"),
         (head.hidden_units, space.head.hidden_units, "head.hidden_units"),
         (head.dropout, space.head.dropouts, "head.dropout"),
     ):
-        if attribute not in allowed:
+        if head_value not in head_allowed:
             collector.add(
                 "membership",
-                location,
+                head_location,
                 "value is not offered by the search space",
-                received=attribute,
-                expected=list(allowed),
+                received=head_value,
+                expected=list(head_allowed),
             )
     if head.hidden_units > 0 and head.activation not in space.head.activations:
         collector.add(

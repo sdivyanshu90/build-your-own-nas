@@ -40,6 +40,7 @@ weights on the same platform.
 
 from __future__ import annotations
 
+import torch
 from torch import nn
 
 #: Standard deviation for classifier weights. A small value keeps the initial logits
@@ -104,9 +105,12 @@ def zero_initialize_residual_branches(model: nn.Module) -> int:
         if not isinstance(module, NasBlock) or not module.use_residual:
             continue
         normalization = _last_normalization(module.operation)
-        if normalization is None or normalization.weight is None:
+        if normalization is None:
             continue
-        nn.init.zeros_(normalization.weight)
+        weight = normalization.weight
+        if not isinstance(weight, torch.Tensor):
+            continue
+        nn.init.zeros_(weight)
         count += 1
     return count
 
