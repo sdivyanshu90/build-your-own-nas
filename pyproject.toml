@@ -101,6 +101,7 @@ ignore = [
   "D107",    # __init__ arguments are documented on the class, per the Google convention
   "ANN401",  # allow `Any` in a small number of deliberately generic boundaries
   "PLR0913", # explicit keyword-heavy constructors are intentional in config objects
+  "PLR0917", # explicit positional APIs mirror the public component contracts
   "S101",    # `assert` is used for internal invariants; tests re-enable this anyway
   "UP038",   # deprecated rule; `isinstance(x, (A, B))` remains the clearer spelling
   # Validation bounds read better as literals sitting next to the error message that
