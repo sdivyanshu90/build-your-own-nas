@@ -30,11 +30,19 @@ conversion, which keeps Pydantic out of the domain and lets the domain be used w
 
 from __future__ import annotations
 
+import math
 from pathlib import Path
 from typing import Annotated, Any, Literal
 
 import torch
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    field_serializer,
+    field_validator,
+    model_validator,
+)
 
 from nas_engine.architectures.types import ActivationType, NormalizationType
 from nas_engine.datasets.loaders import LoaderSettings
@@ -447,6 +455,15 @@ class ObjectiveEntry(_ConfigModel):
     reference: float | None = None
     required: bool = True
     missing_value: float | None = None
+
+    @field_serializer("missing_value", when_used="json")
+    def _serialise_missing_value(self, value: float | None) -> float | str | None:
+        """Render non-finite sentinels as JSON-safe strings for canonical hashing."""
+        if value is None or math.isfinite(value):
+            return value
+        if math.isnan(value):
+            return "nan"
+        return "inf" if value > 0 else "-inf"
 
     def build(self) -> Objective:
         """Convert to the domain objective."""

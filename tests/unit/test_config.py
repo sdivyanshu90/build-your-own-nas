@@ -7,6 +7,8 @@ safety, path resolution, configuration hashing, and version compatibility.
 
 from __future__ import annotations
 
+import json
+import math
 from pathlib import Path
 
 import pytest
@@ -452,6 +454,31 @@ class TestConversion:
             ).effective_in_flight
             == 2
         )
+
+
+class TestShippedConfigs:
+    def test_every_shipped_config_is_canonically_serialisable(self) -> None:
+        configs_dir = Path(__file__).resolve().parents[2] / "configs"
+        paths = sorted(configs_dir.glob("*.yaml"))
+        assert paths
+        for path in paths:
+            config = SearchConfig.from_yaml(path, use_environment=False)
+            payload = config.to_dict()
+            json.dumps(payload, allow_nan=False)
+            restored = SearchConfig.from_mapping(payload)
+            assert restored.config_hash() == config.config_hash()
+
+    def test_infinite_missing_value_survives_round_trip(self) -> None:
+        path = Path(__file__).resolve().parents[2] / "configs" / "random_search.yaml"
+        config = SearchConfig.from_yaml(path, use_environment=False)
+        missing = [o.missing_value for o in config.objectives.objectives if o.missing_value]
+        assert any(math.isinf(value) for value in missing)
+        payload = config.to_dict()
+        assert any(
+            item.get("missing_value") == "inf" for item in payload["objectives"]["objectives"]
+        )
+        restored = SearchConfig.from_mapping(payload)
+        assert restored.config_hash() == config.config_hash()
 
 
 def test_production_size_limit_is_documented() -> None:

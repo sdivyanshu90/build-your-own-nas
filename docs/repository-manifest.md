@@ -220,7 +220,7 @@ config layer.
 | --- | ---: | --- | --- | --- | --- |
 | `config/__init__.py` | 72 | Validated configuration: models, loading, and precedence | — | — | (via package) |
 | `config/loader.py` | 436 | Configuration loading and the precedence chain | `deep_merge`, `parse_scalar`, `assign_path`, `parse_environment`, `parse_overrides`, `read_yaml` +4 | exceptions, observability | u:config |
-| `config/models.py` | 939 | Validated configuration models | `ProjectConfig`, `DatasetConfig`, `SearchSpaceConfig`, `AlgorithmConfig`, `BudgetConfig`, `OptimizerConfig` +13 | architectures, datasets, evaluation, exceptions, objectives, search_space, training, utilities | e:full_searches, f:failure_recovery, i:component_integration, u:cli +1 |
+| `config/models.py` | 956 | Validated configuration models | `ProjectConfig`, `DatasetConfig`, `SearchSpaceConfig`, `AlgorithmConfig`, `BudgetConfig`, `OptimizerConfig` +13 | architectures, datasets, evaluation, exceptions, objectives, search_space, training, utilities | e:full_searches, f:failure_recovery, i:component_integration, u:cli +1 |
 
 ### `nas_engine/orchestration/`
 
@@ -266,7 +266,7 @@ config layer.
 | `unit/test_evaluation.py` | 465 | Budgets, the evaluator, latency, model size, results, failure classification |
 | `unit/test_strategies.py` | 571 | The strategy contract and all three strategies, including state round-trips |
 | `unit/test_persistence.py` | 614 | Database, migrations, every repository method, recovery |
-| `unit/test_config.py` | 459 | The four-layer precedence chain, deep merge, validation messages |
+| `unit/test_config.py` | 486 | The four-layer precedence chain, deep merge, validation messages |
 | `unit/test_orchestration.py` | 339 | State machine, retry policy, checkpoints, executors, results |
 | `unit/test_observability.py` | 343 | Logging configuration, redaction, the event vocabulary, context, counters |
 | `unit/test_reporting.py` | 236 | Exporters, plots, report generation |
