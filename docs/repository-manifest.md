@@ -144,7 +144,7 @@ config layer.
 | `models/__init__.py` | 42 | PyTorch phenotypes: turning architecture genotypes into runnable networks | — | — | (via package) |
 | `models/blocks.py` | 283 | Block modules: the phenotype of one :class:`~nas_engine.architectures.spec.BlockSpec` | `SeparableConvBlock`, `build_operation`, `NasBlock`, `ClassifierHead` | architectures, exceptions | u:models |
 | `models/builder.py` | 354 | Model construction: genotype in, :class:`torch.nn.Module` out | `ModelSummary`, `NasNetwork`, `count_parameters`, `state_dict_bytes`, `summarize_model`, `ModelBuilder` +1 | architectures, exceptions | f:failure_recovery, i:component_integration, perf:performance_guards, p:architecture_properties +5 |
-| `models/initialization.py` | 131 | Weight initialisation | `initialize_module`, `zero_initialize_residual_branches`, `initialize_weights` | — | u:models |
+| `models/initialization.py` | 135 | Weight initialisation | `initialize_module`, `zero_initialize_residual_branches`, `initialize_weights` | — | u:models |
 | `models/operations.py` | 220 | Primitive PyTorch layers used to realise a genotype | `group_count`, `build_activation`, `build_normalization`, `build_global_pool`, `build_conv_bn_act`, `GlobalPoolFlatten` | architectures, exceptions | u:models |
 
 ### `nas_engine/datasets/`
@@ -152,11 +152,11 @@ config layer.
 | File | Lines | Purpose | Public symbols | Depends on | Tests |
 | --- | ---: | --- | --- | --- | --- |
 | `datasets/__init__.py` | 37 | Dataset providers, loaders, and low-fidelity views | — | — | (via package) |
-| `datasets/base.py` | 137 | Dataset abstractions shared by every provider | `DatasetBundle`, `DatasetProvider` | exceptions | f:failure_recovery, i:component_integration, u:datasets_and_training, u:evaluation |
-| `datasets/cifar10.py` | 193 | CIFAR-10 provider | `Cifar10Provider` | exceptions, utilities | u:public_api |
-| `datasets/loaders.py` | 329 | DataLoader construction, including low-fidelity views of a dataset | `ResizedDataset`, `deterministic_subset`, `LoaderSettings`, `FidelityView`, `DataLoaders`, `build_dataloaders` | exceptions, utilities | f:failure_recovery, i:component_integration, i:worker_process, u:datasets_and_training +1 |
-| `datasets/registry.py` | 102 | Dataset provider registry | `register_provider`, `available_providers`, `get_provider`, `build_dataset` | exceptions | i:component_integration, i:worker_process, u:datasets_and_training |
-| `datasets/synthetic.py` | 210 | Deterministic synthetic image classification data | `SyntheticImageDataset`, `SyntheticDatasetProvider` | exceptions, utilities | u:datasets_and_training, u:public_api |
+| `datasets/base.py` | 131 | Dataset abstractions shared by every provider | `DatasetBundle`, `DatasetProvider` | exceptions | f:failure_recovery, i:component_integration, u:datasets_and_training, u:evaluation |
+| `datasets/cifar10.py` | 158 | CIFAR-10 provider | `Cifar10Provider` | exceptions, utilities | u:public_api |
+| `datasets/loaders.py` | 351 | DataLoader construction, including low-fidelity views of a dataset | `ResizedDataset`, `deterministic_subset`, `LoaderSettings`, `FidelityView`, `DataLoaders`, `build_dataloaders` | exceptions, utilities | f:failure_recovery, i:component_integration, i:worker_process, u:datasets_and_training +1 |
+| `datasets/registry.py` | 122 | Dataset provider registry | `register_provider`, `available_providers`, `get_provider`, `build_dataset` | exceptions | i:component_integration, i:worker_process, u:datasets_and_training |
+| `datasets/synthetic.py` | 228 | Deterministic synthetic image classification data | `SyntheticImageDataset`, `SyntheticDatasetProvider` | exceptions, utilities | u:datasets_and_training, u:public_api |
 
 ### `nas_engine/training/`
 
@@ -260,7 +260,7 @@ config layer.
 | `fixtures/state_transitions.json` | 34 | The pinned candidate state-transition table |
 | `unit/test_architectures.py` | 532 | Spec validation, canonicalisation, hashing, shape inference, cost, summaries |
 | `unit/test_search_space.py` | 652 | Space definition, sampling, repair, all twelve mutation operators, four validation layers |
-| `unit/test_models.py` | 340 | Operations, blocks, initialisation, builder, exact parameter counting |
+| `unit/test_models.py` | 342 | Operations, blocks, initialisation, builder, exact parameter counting |
 | `unit/test_datasets_and_training.py` | 753 | Providers, loaders, fidelity views, optimisers, schedules, metrics, early stopping, checkpoints, the loop |
 | `unit/test_objectives.py` | 531 | Objectives, constraints, scoring, Pareto dominance, ranking, online scalarisation |
 | `unit/test_evaluation.py` | 465 | Budgets, the evaluator, latency, model size, results, failure classification |
@@ -345,7 +345,7 @@ place. `make docs-fix` reformats; `make docs` fails if anything is left.
 
 | File | Lines | Purpose |
 | --- | ---: | --- |
-| `pyproject.toml` | 227 | Metadata, dependencies, the console script, and the configuration for Ruff, mypy, pytest, and coverage |
+| `pyproject.toml` | 229 | Metadata, dependencies, the console script, and the configuration for Ruff, mypy, pytest, and coverage |
 | `Makefile` | 174 | 30 targets. `make help` lists them; `make check` runs the gate CI runs |
 | `Dockerfile` | 115 | Two-stage build, CPU-only by default, non-root uid 1000, with a healthcheck |
 | `docker-entrypoint.sh` | 32 | Dispatches `smoke`, `bash`, `python`, or any `nas-engine` subcommand |
@@ -354,7 +354,7 @@ place. `make docs-fix` reformats; `make docs` fails if anything is left.
 | `.github/workflows/nightly.yml` | 157 | Deeper property testing (`HYPOTHESIS_SCALE=8`), longer searches, multiprocessing |
 | `.pre-commit-config.yaml` | 107 | Ruff, ruff-format, mypy, and the docs link check on commit |
 | `.dockerignore` | 56 | Keeps the build context small and secrets out of it |
-| `.gitignore` | 63 | Excludes artifacts, coverage output, and caches |
+| `.gitignore` | 64 | Excludes artifacts, coverage output, and caches |
 | `LICENSE` | 21 | MIT |
 | `artifacts/.gitkeep` | 0 | Preserves the default output directory in a fresh clone |
 
