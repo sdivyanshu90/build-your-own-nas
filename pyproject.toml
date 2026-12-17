@@ -30,6 +30,7 @@ dependencies = [
   "pydantic-settings>=2.2",
   "PyYAML>=6.0",
   "typer>=0.12",
+  "click>=8.0",
   "rich>=13.0",
   "SQLAlchemy>=2.0",
   "matplotlib>=3.7",
