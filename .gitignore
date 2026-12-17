@@ -51,9 +51,10 @@ Thumbs.db
 artifacts/*
 !artifacts/.gitkeep
 
-# Datasets. CIFAR-10 alone is ~170 MB.
-data/
-datasets/
+# Datasets. CIFAR-10 alone is ~170 MB. Anchor to the repository root so package
+# directories such as src/nas_engine/datasets/ are never ignored.
+/data/
+/datasets/
 
 # Benchmark output
 benchmark-results.json
