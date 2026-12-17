@@ -67,6 +67,18 @@ class TestWorkerEntryPoint:
         assert result.metrics["validation_accuracy"] >= 0.0
         assert result.worker_id == "0"
 
+    def test_torch_threads_override_is_applied_in_worker(self, tmp_path: Path) -> None:
+        import torch
+
+        original = torch.get_num_threads()
+        try:
+            payload = _payload(tmp_path, hardware={"torch_threads": 1})
+            result = EvaluationResult.from_dict(evaluate_task(payload))
+            assert result.succeeded
+            assert torch.get_num_threads() == 1
+        finally:
+            torch.set_num_threads(original)
+
     def test_the_returned_payload_is_plain_data(self, tmp_path: Path) -> None:
         import json
 

@@ -233,7 +233,7 @@ config layer.
 | `orchestration/lifecycle.py` | 269 | The candidate state machine | `CandidateState`, `TrialState`, `can_transition`, `validate_transition`, `CandidateStateMachine` | exceptions | e:full_searches, f:failure_recovery, i:component_integration, perf:performance_guards +4 |
 | `orchestration/result.py` | 155 | The object a completed search returns | `StopReason`, `SearchResult` | objectives | e:full_searches, u:orchestration |
 | `orchestration/retry.py` | 163 | Retry policy and error classification | `RetryDecision`, `RetryPolicy` | evaluation | f:failure_recovery, u:orchestration |
-| `orchestration/worker.py` | 189 | The worker-process entry point for multiprocessing execution | `evaluate_task`, `reset_worker_cache` | architectures, config, datasets, evaluation, models, observability, utilities | i:worker_process |
+| `orchestration/worker.py` | 193 | The worker-process entry point for multiprocessing execution | `evaluate_task`, `reset_worker_cache` | architectures, config, datasets, evaluation, models, observability, utilities | i:worker_process |
 
 ### `nas_engine/reporting/`
 
@@ -276,7 +276,7 @@ config layer.
 | `property/test_architecture_properties.py` | 401 | Hashing, canonicalisation, shape, and cost invariants over generated architectures |
 | `property/test_search_properties.py` | 451 | Sampling, mutation, validation, Pareto, and scoring invariants |
 | `integration/test_component_integration.py` | 294 | Real components wired together without the full engine |
-| `integration/test_worker_process.py` | 229 | The worker entry point, its caching, and that nothing escapes it |
+| `integration/test_worker_process.py` | 241 | The worker entry point, its caching, and that nothing escapes it |
 | `end_to_end/test_full_searches.py` | 439 | Complete searches with all three strategies, resume, reports, and CLI sequences |
 | `regression/test_determinism.py` | 273 | The ten reproducibility guarantees, and the four deliberate non-guarantees |
 | `regression/test_golden_fixtures.py` | 182 | Pinned hashes, costs, shapes, transitions, Pareto answers, report structure |

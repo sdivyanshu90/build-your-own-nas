@@ -66,6 +66,10 @@ def _build_evaluator(config_payload: dict[str, Any]) -> tuple[CandidateEvaluator
     from nas_engine.utilities.determinism import configure_determinism
 
     config = SearchConfig.from_mapping(config_payload)
+    if config.hardware.torch_threads is not None:
+        import torch
+
+        torch.set_num_threads(config.hardware.torch_threads)
     key = config.config_hash()
     cached = _WORKER_CACHE.get(key)
     if cached is not None:
